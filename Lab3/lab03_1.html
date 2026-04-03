@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="utf-8">
+	<title>HTML + CSS 실습 5</title> 
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header id="top_header">
+        <hgroup id="title">
+            <h1>피자 스쿨 메뉴</h1>
+            <p>피자 스쿨의 인기 메뉴를 소개합니다</p>
+		</hgroup>
+        <nav>
+			<ul id="navi">
+				<li><a href="#">Menu 1 </a>
+					<ul>
+					<li><a href="#">Sub Menu1-1</a></li>
+					<li><a href="#">Sub Menu1-2</a></li>
+				  	</ul>
+				</li>
+				<li><a href="#">Menu 2 </a>
+					<ul>
+					<li><a href="#">Sub Menu 2-1</a></li>
+					<li><a href="#">Sub Menu 2-2</a></li>
+				  	</ul>
+				</li>
+				<li><a href="#">Menu 3 </a>
+				</li>
+				<li><a href="#">Menu 4 </a>
+				</li>
+			</ul>
+        </nav>
+    </header>
+
+	<div class="wrapper">
+		<aside id="login">
+			<form>
+				<div class="login-box">
+					<label for="user">아이디</label>
+					<input type="text" id="user" size="15"><br>
+					<label for="pass">비밀번호</label>
+					<input type="password" id="pass" size="15"><br>
+					<input type="submit" value="로그인">
+					<input type="button" value="회원가입">
+				</div>
+			</form>			
+		</aside>
+
+		<section id="post">
+			<article class="card-box">
+            	<div class="card">
+                	<header>
+						<h3>오지치즈포테이토 피자</h3>
+                	</header>
+                	<figure class="card-img">
+						<img src="pizza-1.jpg">
+                	</figure>
+                	<p>짭조름한 베이컨과 담백한 웨지감자 위에 노란 체다치즈 소스가 아낌없이 뿌려진 풍미 가득한 메뉴입니다. 아웃백의 인기 메뉴인 오지치즈 후라이를 피자로 옮겨놓은 듯한 진한 치즈의 맛이 특징입니다. 고소하고 묵직한 맛을 선호하는 치즈 마니아들에게 강력히 추천하는 인기 메뉴입니다.</p>
+            	</div> 
+			</article>
+
+			<article class="card-box">
+                <div class="card">
+                    <header>
+                      <h3>까르보네 피자</h3>
+                    </header>
+                    <figure class="card-img">
+                      <img src="pizza-2.jpg">
+                    </figure>
+                    <p>피자 위에 부드러운 화이트 크림과 스파게티 면이 올라간 피자스쿨만의 독창적인 메뉴입니다. 까르보나라 소스의 부드러움과 쫄깃한 면발, 치즈가 어우러져 입안 가득 풍부한 맛을 선사합니다. 색다른 피자를 즐기고 싶은 분들 사이에서 압도적인 지지를 받고 있습니다.</p>
+                </div> 
+            </article>
+			
+			<article class="card-box">
+                <div class="card">
+                    <header>
+                      <h3>고구마 피자</h3>
+                    </header>
+                    <figure class="card-img">
+                      <img src="pizza-3.jpg">
+                    </figure>
+                    <p>피자스쿨 하면 가장 먼저 떠오르는 부동의 1위 메뉴입니다. 달콤하고 부드러운 고구마 무스가 듬뿍 올라가 남녀노소 누구나 좋아하는 맛을 자랑합니다. 특히 특유의 달콤한 소스와 고소한 치즈의 조화가 일품이며, 갈릭 디핑 소스와 함께 먹으면 더욱 맛있습니다.</p>
+                </div> 
+			</article>
+		</section>
+
+		<aside id="ad">
+			<article class="ad-item">
+				<p>숙명여자대학교</p>
+				<p><img src="sm_logo.png" width="170"></p>
+				<p>컴퓨터과학과<br>웹시스템설계</p>
+			</article>
+			<article class="ad-item">
+				<p>피자 스쿨</p>
+				<p><img src="PizzaSchool.jpg"></p>
+				<p>10% 할인 이벤트<br>	무료 배송</p>
+			</article>
+		</aside>
+	</div>
+
+	<footer>
+		<nav id="foot">
+			<ul>
+				<li><a href="#">회사 소개</a>
+				<li><a href="#">대표이사 인사말</a>
+				<li><a href="#">오시는 길</a>
+				<li><a href="#">광고주를 모집합니다.</a>
+			</ul>
+		</nav>	
+	</footer>
+</body>
+</html>
