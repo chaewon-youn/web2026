@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>북마크 매니저</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .form input {
+            flex: 1;
+            padding: 0.5rem;
+        }
+
+        button {
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .name {
+            flex: 1;
+            cursor: pointer;
+            color: #0066cc;
+        }
+
+        .name:hover {
+            text-decoration: underline;
+        }
+
+        .star {
+            cursor: pointer;
+            user-select: none;
+            color: #ccc;
+            font-size: 1.2rem;
+        }
+
+        .star.active {
+            color: gold;
+        }
+
+        .delete-btn {
+            background: #ff5252;
+            color: white;
+            border: none;
+            padding: 0.3rem 0.6rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>나의 북마크</h1>
+    <div class="form">
+        <input type="text" id="nameInput" placeholder="사이트 이름">
+        <input type="url" id="urlInput" placeholder="https://...">
+        <button id="addBtn">추가</button>
+    </div>
+    <ul id="bookmarkList"></ul>
+
+    <script>
+        const nameInput = document.querySelector('#nameInput');
+        const urlInput = document.querySelector('#urlInput');
+        const addBtn = document.querySelector('#addBtn');
+        const list = document.querySelector('#bookmarkList');
+
+        // 데이터 모델: [{ id, name, url, starred }, ...]
+        let bookmarks = [];
+
+        //[P0] 페이지 로드 시 localStorage에 기존 데이터를 복원, 화면에 표시
+        window.addEventListener('DOMContentLoaded', () => {
+            const saved = localStorage.getItem('bookmarks');
+            if (saved) {
+                bookmarks = JSON.parse(saved);
+                render();
+            }
+        });
+
+        // AI: 이 부분은 Gemini로 생성, 검증 완료
+        //[P0] 저장된 북마크 배열을 HTML 리스트로 화면에 랜더링
+        function render() {
+            list.innerHTML = bookmarks.map(b => `
+                <li data-id="${b.id}">
+                    <span class="name" data-action="open">${b.name}</span>
+                    <span style="color: #999; font-size: 0.8rem;">${b.url}</span>
+                    <span class="star ${b.starred ? 'active' : ''}" data-action="star">★</span>
+                    <button class="delete-btn" data-action="delete">삭제</button>
+                </li>
+            `).join('');
+        }
+
+        // [P0] 새로운 북마크 객체 생성, 추가
+        addBtn.addEventListener('click', () => {
+            const name = nameInput.value.trim();
+            const url = urlInput.value.trim();
+
+            // [P0] 빈 이름, url 입력 방지
+            if (!name || !url) {
+                alert('이름과 URL을 모두 입력하세요.');
+                return;
+            }
+            const newBookmark = {
+                id: Date.now(),
+                name,
+                url,
+                starred: false
+            };
+            bookmarks.push(newBookmark);
+            localStorage.setItem('bookmarks', JSON.stringify(bookmarks));
+            render();
+            nameInput.value = '';
+            urlInput.value = '';
+        }); 
+
+        // [P0] 이벤트 위임 패턴을 사용해 삭제, 별표 토글, 새 탭 열기 기능 관리
+        list.addEventListener('click', (e) => {
+           const target = e.target;
+           const action = target.dataset.action;
+           const li = target.closest('li');
+           if (!li) return;
+
+           const id = Number(li.dataset.id);
+           const bookmark = bookmarks.find(b => b.id === id);
+
+           if (action === 'delete') {
+            // 선택한 북마크 삭제
+            bookmarks = bookmarks.filter(b => b.id !== id);
+            saveAndRender();
+           }
+           else if (action === 'star') {
+            // 즐겨찾기 토글
+            bookmark.starred = !bookmark.starred;
+            saveAndRender();
+           }
+           else if (action === 'open') {
+            // 사이트명 클릭 시 새 탭 열기
+            window.open(bookmark.url, '_blank');
+           }
+
+        // 데이터 저장, 정렬 처리 함수
+        function saveAndRender() {
+
+            // [P1] 즐겨찾기가 위에 오도록 정렬
+            bookmarks.sort((a, b) => b.starred - a.starred);
+
+            // [P0] 변경된 북마크 배열 JSON에 직렬화
+            localStorage.setItem('bookmarks', JSON.stringify(bookmarks));
+            render();
+        }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>글자 수 카운터</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .count {
+            color: #666;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        #clearBtn {
+            margin-top: 0.5rem;
+            padding: 0.5rem 0.7rem;
+            background-color: red;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>나의 메모</h1>
+    <textarea id="memoText" placeholder="여기에 글을 쓰세요..."></textarea>
+    <div class="count">
+        글자: <span id="charCount">0</span> · 단어: <span id="wordCount">0</span>
+    </div>
+
+    <button id="clearBtn">지우기</button>
+
+    <script>
+        const textarea = document.querySelector('#memoText');
+        const charEl = document.querySelector('#charCount');
+        const wordEl = document.querySelector('#wordCount');
+
+        // [P0] 페이지 로드 시 localStorage에서 기존 데이터 복원
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedMemo = localStorage.getItem('memo');
+            if (savedMemo) {
+                textarea.value = savedMemo;
+                updateCounts(savedMemo);
+            }
+        });
+
+        // [P0] 입력시 실시간 자동 저장, 카운트 업데이트
+        textarea.addEventListener('input', (e) => {
+            const text = e.target.value;
+            localStorage.setItem('memo', text);
+            updateCounts(text);
+        });
+
+        // AI: 이 부분은 Gemini로 생성, 검증 완료
+        // [P0] 글자 및 단어 수 실시간 표시
+        function updateCounts(text) {
+            //글자 수
+            charEl.textContent = text.length;
+
+            //단어 수
+            const words = text.trim().split(/\s+/).filter(w => w);
+            wordEl.textContent = words.length;
+        }
+
+        // [P1] 지우기 버튼 기능
+        clearBtn.addEventListener('click', () => {
+            textarea.value = '';
+            localStorage.removeItem('memo');
+            updateCounts('');
+            textarea.focus();
+        });
+    </script>
+</body>
+
+</html>
